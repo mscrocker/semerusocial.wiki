@@ -19,9 +19,9 @@ At this point, there is no need to test with different databases.
 
 This pipeline is aimed to monitor the project's health. It will be run in every commit that is made to the master branch, and, in order to supply that health information, it will run tests in a much more intensive way. In this pipeline, integration tests will be run with the two different databases configuration that are available to use. Also, benchmarks will get executed so a performance indicator can be given to the repository owner. In order to have this needs covered, these maven phases will be called with the given profiles:
 
-* verify -P h2 -> The integration tests are run with the h2 database
-* verify -P mysql -> The integration tests are run with the mysql database
-* verify -P h2,benchmark -> The benchmark is run
+* verify -P h2: The integration tests are run with the h2 database
+* verify -P mysql: The integration tests are run with the mysql database
+* verify -P h2,benchmark: The benchmark is run
 
 ## Deploy pipeline
 
