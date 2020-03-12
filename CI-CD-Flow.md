@@ -6,22 +6,65 @@ In this section you can check all the pipelines that have been defined for the C
 
 ## Development pipeline
 
-This pipeline is defined in the development_pipeline Jenkinsfile. It's goal is to give easy feedback to the developers who are working in new features, by validating, compiling, running unitary tests, and packaging the project. In order to implement this pipeline, the maven phases that best match the given needs have been chosen:
+This pipeline is defined in the development_pipeline Jenkinsfile. It's goal is to give easy feedback to the developers who are working in new features, by validating, compiling, running unitary tests, and packaging the project. In order to implement this pipeline, the next phases have been defined:
 
-* validate: Here the code is checked for syntax errors, missing files, and style errors.
-* compile: Here the code gets compiled.
-* test: Here the unit tests of the code are run.
-* package: Here the code gets packaged into two "war" files: one for the backend, and another one for the frontend.
+### Validate Phase
 
-At this point, there is no need to test with different databases.
+Here the code is checked for syntax errors, missing files, and style errors.
+
+* Input: The source code of the project
+* Output: The source code of the project validated
+
+
+### Compile Phase
+
+Here the code gets compiled.
+
+* Input: The source code of the project validated
+* Output: The compiled code of the project
+
+### Test Phase
+
+Here the unit tests of the code are run.
+
+* Input: Both the source code of the project validated and the compiled code
+* Output: Both the source code and the compiled code of the project unit tested
+
+### Package Phase
+
+Here the code gets packaged into "war" files.
+
+* Input: Both the source code and the compiled code of the project unit tested
+* Output: Two artifacts:
+    * backend artifact
+    * frontend artifact
 
 ## Test pipeline
 
-This pipeline is aimed to monitor the project's health. It will be run in every commit that is made to the master branch, and, in order to supply that health information, it will run tests in a much more intensive way. In this pipeline, integration tests will be run with the two different databases configuration that are available to use. Also, benchmarks will get executed so a performance indicator can be given to the repository owner. In order to have this needs covered, these maven phases will be called with the given profiles:
+This pipeline is aimed to monitor the project's health. It will be run in every commit that is made to the master branch, and, in order to supply that health information, it will run tests in a much more intensive way. In this pipeline, integration tests will be run with the two different databases configuration that are available to use. Also, benchmarks will get executed so a performance indicator can be given to the repository owner. In order to have this needs covered, these stages will be called:
+
+### Verify Phase
+
+Here, the next maven commands will be run in parallel:
 
 * verify -P h2: The integration tests are run with the h2 database
 * verify -P mysql: The integration tests are run with the mysql database
+
+The stage has these input and outputs:
+
+* Input: The source code of the project unit tested
+* Output: The source code of the project tested at integration level
+
+### Benchmark Phase
+
+Here, the next maven command will be run:
+
 * verify -P h2,benchmark: The benchmark is run
+
+The stage has these input and outputs:
+* Input: The source code of the project tested at integration level
+* Output: The source code of the project benchmarked
+
 
 ## Deploy pipeline
 
